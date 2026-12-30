@@ -18,14 +18,12 @@ if (!$container) {
 }
 
 if ($container instanceof \ElggGroup) {
-	elgg_group_gatekeeper(true, $container->guid);
+	elgg_entity_gatekeeper($container->guid, 'group');
 }
 
 elgg_set_page_owner_guid($container->guid);
 $folder->setBreadcrumbs($resource->guid);
-elgg_pop_breadcrumb();
 $title = $resource->getDisplayName();
-elgg_push_breadcrumb($title);
 $items = \hypeJunction\Folders\Menus::getProfileMenuItems($resource, $folder, false);
 foreach ($items as $item) {
 	$item->addLinkClass('elgg-button elgg-button-action');

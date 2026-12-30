@@ -29,7 +29,7 @@ function hypefolders_upgrade_20160510a() {
 	foreach ($folders as $folder) {
 		$resources = new \ElggBatch('elgg_get_entities', ['relationship' => 'resource', 'relationship_guid' => $folder->guid, 'inverse_relationship' => true, 'limit' => 0]);
 		foreach ($resources as $resource) {
-			$relationship = check_entity_relationship($resource->guid, 'resource', $folder->guid);
+			$relationship = elgg_get_relationships(['guid_one' => $resource->guid, 'relationship' => 'resource', 'guid_two' => $folder->guid, 'limit' => 1])[0] ?? false;
 			$annotations = elgg_get_annotations(['guids' => $resource->guid, 'annotation_names' => ['parent', 'weight'], 'annotation_owner_guids' => $folder->guid, 'limit' => 0]);
 			$parent_guid = $folder->guid;
 			$weight = 0;

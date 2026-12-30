@@ -2,7 +2,7 @@
 
 namespace hypeJunction\Folders\Upgrades;
 
-use Elgg\Upgrade\Batch;
+use Elgg\Upgrade\AsynchronousUpgrade;
 use Elgg\Upgrade\Result;
 
 /**
@@ -15,7 +15,7 @@ use Elgg\Upgrade\Result;
  * admin-configured settings (group_folders, user_folders,
  * user_folders_restrict_by_owner) become inaccessible.
  */
-class MigratePluginId implements Batch {
+class MigratePluginId extends AsynchronousUpgrade {
 
 	const OLD_ID = 'hypeFolders';
 	const NEW_ID = 'hypefolders';
@@ -45,7 +45,7 @@ class MigratePluginId implements Batch {
      * @return int
      */
     public function countItems(): int {
-		return Batch::UNKNOWN_COUNT;
+		return self::UNKNOWN_COUNT;
 	}
 
 	/**
@@ -67,7 +67,7 @@ class MigratePluginId implements Batch {
 			return $result;
 		}
 
-		$settings = $old->getAllPrivateSettings();
+		$settings = $old->getAllSettings();
 		foreach ($settings as $name => $value) {
 			if ($name === \ElggPlugin::PRIORITY_SETTING_NAME) {
 				continue;
