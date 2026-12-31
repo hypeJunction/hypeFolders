@@ -9,11 +9,13 @@ if (!$folder instanceof MainFolder) {
 	return;
 }
 
-echo elgg_view_input('hidden', [
+echo elgg_view_field([
+	'#type' => 'hidden',
 	'name' => 'main_folder_guid',
 	'value' => $folder->guid,
 ]);
-echo elgg_view_input('hidden', [
+echo elgg_view_field([
+	'#type' => 'hidden',
 	'name' => 'parent_guid',
 	'value' => $parent->guid,
 ]);
